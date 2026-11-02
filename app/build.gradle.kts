@@ -203,6 +203,7 @@ dependencies {
   implementation(projects.core.documentfile)
   implementation(projects.features.onboarding)
   implementation(projects.features.bookmark)
+  implementation(projects.features.car)
   implementation(projects.features.widget)
   implementation(projects.core.audiobookshelf.api)
   implementation(projects.core.audiobookshelf.impl)
