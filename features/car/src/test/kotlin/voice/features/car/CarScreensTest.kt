@@ -4,6 +4,7 @@ import android.net.Uri
 import android.os.Looper
 import androidx.car.app.Screen
 import androidx.car.app.media.model.MediaPlaybackTemplate
+import androidx.car.app.model.RowSection
 import androidx.car.app.model.SectionedItemTemplate
 import androidx.car.app.model.Template
 import androidx.car.app.testing.ScreenController
@@ -88,13 +89,15 @@ class CarScreensTest {
   }
 
   @Test
-  fun `the queue has a section for earlier chapters`() {
-    val chapter = CarChapter(1, null, ChapterId("http://a"), 0L, 1_000L)
-    every { content.queue() } returns flowOf(CarQueue(listOf(chapter), listOf(chapter)))
+  fun `the queue selects the current chapter`() {
+    val chapters = listOf(1, 2, 3).map { CarChapter(it, null, ChapterId("http://a"), 0L, 1_000L) }
+    every { content.queue() } returns flowOf(CarQueue(chapters, currentIndex = 1))
 
     val template = started(QueueScreen(carContext, content, playback))
 
-    assertEquals(2, assertIs<SectionedItemTemplate>(template).sections.size)
+    val section = assertIs<RowSection>(assertIs<SectionedItemTemplate>(template).sections.single())
+    assertEquals(1, section.initialSelectedIndex)
+    assertEquals(3, section.itemsDelegate.size)
   }
 
   @Test

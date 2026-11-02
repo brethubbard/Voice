@@ -1,6 +1,5 @@
 package voice.features.car
 
-import androidx.annotation.StringRes
 import androidx.car.app.CarContext
 import androidx.car.app.Screen
 import androidx.car.app.ScreenManager
@@ -52,21 +51,11 @@ internal class QueueScreen(
         )
         .build()
     }
-    builder.addSection(section(R.string.car_up_next, queue.upNext, current = queue.upNext.first()))
-    if (queue.earlier.isNotEmpty()) {
-      builder.addSection(section(R.string.car_earlier, queue.earlier, current = null))
+    val section = RowSection.Builder().setAsSelectionGroup(queue.currentIndex)
+    queue.chapters.forEachIndexed { index, chapter ->
+      section.addItem(row(chapter, current = index == queue.currentIndex))
     }
-    return builder.build()
-  }
-
-  private fun section(
-    @StringRes title: Int,
-    chapters: List<CarChapter>,
-    current: CarChapter?,
-  ): RowSection {
-    val section = RowSection.Builder().setTitle(carContext.getString(title))
-    chapters.forEach { chapter -> section.addItem(row(chapter, chapter == current)) }
-    return section.build()
+    return builder.addSection(section.build()).build()
   }
 
   private fun row(

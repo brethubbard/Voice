@@ -25,22 +25,22 @@ class CarQueueTest {
   private val last = chapter("last", 10_000L)
 
   @Test
-  fun `the current chapter mark comes first and earlier ones start with the closest`() {
+  fun `all chapters stay in order with the current mark selected`() {
     val queue = carQueue(book(current = marked, position = 15_000L))
 
-    assertEquals(listOf(3, 4, 5), queue.upNext.map { it.number })
-    assertEquals(listOf(2, 1), queue.earlier.map { it.number })
-    assertEquals("Signal", queue.upNext.first().name)
-    assertEquals(marked.id, queue.upNext.first().chapterId)
-    assertEquals(10_000L, queue.upNext.first().startMs)
+    assertEquals(listOf(1, 2, 3, 4, 5), queue.chapters.map { it.number })
+    assertEquals(2, queue.currentIndex)
+    assertEquals("Signal", queue.chapters[2].name)
+    assertEquals(marked.id, queue.chapters[2].chapterId)
+    assertEquals(10_000L, queue.chapters[2].startMs)
   }
 
   @Test
-  fun `nothing is earlier at the start of the book`() {
+  fun `the first chapter is selected at the start of the book`() {
     val queue = carQueue(book(current = first, position = 0L))
 
-    assertEquals(5, queue.upNext.size)
-    assertEquals(emptyList(), queue.earlier)
+    assertEquals(5, queue.chapters.size)
+    assertEquals(0, queue.currentIndex)
   }
 
   private fun chapter(

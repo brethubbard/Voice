@@ -6,8 +6,6 @@
   <string name="car_now_playing_duration">Now playing · %1$s</string>
   <string name="car_queue">Queue</string>
   <string name="car_queue_empty">No book is playing</string>
-  <string name="car_up_next">Up next</string>
-  <string name="car_earlier">Earlier chapters</string>
   <string name="car_history">History</string>
   <string name="car_history_empty">Nothing here yet</string>
   <string name="car_history_jump">%1$s → %2$s</string>

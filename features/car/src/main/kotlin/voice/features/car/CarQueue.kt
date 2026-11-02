@@ -13,13 +13,9 @@ internal data class CarChapter(
   val durationMs: Long,
 )
 
-/**
- * The current chapter comes first in [upNext], and [earlier] starts with the one before it, so long
- * books don't need scrolling to the current chapter while driving.
- */
 internal data class CarQueue(
-  val upNext: List<CarChapter>,
-  val earlier: List<CarChapter>,
+  val chapters: List<CarChapter>,
+  val currentIndex: Int,
 )
 
 internal fun carQueue(book: Book): CarQueue {
@@ -39,5 +35,5 @@ internal fun carQueue(book: Book): CarQueue {
       durationMs = mark.durationMs,
     )
   }
-  return CarQueue(upNext = all.drop(current), earlier = all.take(current).asReversed())
+  return CarQueue(chapters = all, currentIndex = current.coerceAtLeast(0))
 }
