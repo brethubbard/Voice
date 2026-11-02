@@ -326,6 +326,13 @@ class LibrarySessionCallback(
       is CustomCommand.SetGain -> {
         player.setGain(command.gain)
       }
+      CustomCommand.GetPlatformToken -> {
+        val extras =
+          Bundle().apply {
+            putParcelable(CustomCommand.PLATFORM_TOKEN_EXTRA, session.platformToken)
+          }
+        return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS, extras))
+      }
     }
 
     return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))

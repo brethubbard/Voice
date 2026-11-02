@@ -5,17 +5,23 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.content.FileProvider
 import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
+import voice.core.data.Book
+import voice.core.playback.CoverUriProvider
 
 @Inject
 @SingleIn(AppScope::class)
-class ImageFileProvider(private val application: Application) {
+@ContributesBinding(AppScope::class)
+class ImageFileProvider(private val application: Application) : CoverUriProvider {
 
   private val authority = application.packageName + ".coverprovider"
   private val uris = ConcurrentHashMap<String, Uri>()
+
+  override fun uri(book: Book): Uri? = book.cover?.let(::uri) ?: book.serverCoverUrl?.let(::uri)
 
   internal fun uri(file: File): Uri =
     uris.computeIfAbsent(file.path) {

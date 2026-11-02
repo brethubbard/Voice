@@ -2,6 +2,8 @@ package voice.core.playback
 
 import android.content.ComponentName
 import android.content.Context
+import android.media.session.MediaSession
+import androidx.core.os.BundleCompat
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.util.Util
@@ -26,6 +28,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.guava.asDeferred
+import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -72,6 +75,18 @@ class PlayerControllerImpl(
       .asDeferred()
   }
   private val scope = CoroutineScope(Dispatchers.Main.immediate)
+
+  // the controller only answers on the main thread
+  override suspend fun platformToken(): MediaSession.Token? =
+    withContext(Dispatchers.Main.immediate) {
+      val controller = awaitConnect() ?: return@withContext null
+      val result = controller.sendCustomCommand(CustomCommand.GetPlatformToken).await()
+      BundleCompat.getParcelable(
+        result.extras,
+        CustomCommand.PLATFORM_TOKEN_EXTRA,
+        MediaSession.Token::class.java,
+      )
+    }
 
   override fun setPosition(
     time: Long,

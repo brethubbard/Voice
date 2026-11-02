@@ -1,5 +1,6 @@
 package voice.core.playback
 
+import android.media.session.MediaSession
 import kotlin.time.Duration
 import kotlinx.coroutines.flow.Flow
 import voice.core.data.BookId
@@ -8,6 +9,8 @@ import voice.core.data.ListeningEvent
 import voice.core.playback.misc.Decibel
 
 interface PlayerController {
+
+  suspend fun platformToken(): MediaSession.Token?
 
   /**
    * @param type how the jump is recorded in the listening history: [ListeningEvent.Type.Seek],
