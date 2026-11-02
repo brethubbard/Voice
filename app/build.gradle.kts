@@ -45,7 +45,7 @@ android {
   }
 
   defaultConfig {
-    applicationId = "de.ph1b.audiobook"
+    applicationId = providers.gradleProperty("voice.applicationId").orNull ?: "de.ph1b.audiobook"
     versionName = providers.gradleProperty("voice.versionName").orNull ?: "1.0.0"
     // F-Droid replaces the next line with sed, keep it on one line.
     versionCode =
@@ -94,6 +94,8 @@ android {
     }
     getByName("debug") {
       isMinifyEnabled = false
+      // a debug build is signed differently from the Play one, so it can't replace it
+      applicationIdSuffix = ".dev"
     }
     all {
       if (appSigningConfig != null) {
