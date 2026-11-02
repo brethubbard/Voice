@@ -28,6 +28,10 @@ import voice.core.data.repo.BookRepository
 import voice.core.data.repo.ListeningHistoryRepo
 import voice.core.data.store.CurrentBookStore
 import voice.core.featureflag.MemoryFeatureFlag
+import voice.core.history.HistoryEvent
+import voice.core.history.HistoryLocation
+import voice.core.history.HistorySpot
+import voice.core.history.HistoryViewState
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.PlayerController
 import voice.core.playback.playstate.PlayStateManager

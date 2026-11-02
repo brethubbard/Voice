@@ -12,6 +12,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Date
 import java.util.Locale
+import voice.core.history.DayLabel
 import voice.core.strings.R
 
 @Composable

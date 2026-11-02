@@ -58,6 +58,17 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import voice.core.data.ListeningEvent.Source
 import voice.core.data.ListeningEvent.Type
+import voice.core.history.HistoryEvent
+import voice.core.history.HistoryInterruption
+import voice.core.history.HistoryLocation
+import voice.core.history.HistoryPlace
+import voice.core.history.HistoryRow
+import voice.core.history.HistorySession
+import voice.core.history.HistorySkips
+import voice.core.history.HistorySpot
+import voice.core.history.HistoryViewState
+import voice.core.history.labelRes
+import voice.core.history.textRes
 import voice.core.strings.R
 import voice.core.ui.R as UiR
 import voice.core.ui.VoiceTheme
@@ -356,23 +367,7 @@ private fun rowText(row: HistoryRow): String =
 
 @Composable
 private fun eventText(event: HistoryEvent): String {
-  val text =
-    stringResource(
-      when (event.type) {
-        Type.Play -> R.string.history_event_played
-        Type.Pause -> R.string.history_event_paused
-        Type.SleepTimerSet,
-        Type.SleepTimerStarted -> R.string.history_event_sleep_timer_on
-        Type.SleepTimerEnded -> R.string.history_event_sleep_timer_ended
-        Type.SleepTimerExtended -> R.string.history_event_shook
-        Type.ChapterChange -> R.string.history_event_chapter_change
-        Type.BookmarkJump -> R.string.history_event_bookmark_jump
-        Type.JumpBack -> R.string.history_event_jump_back
-        Type.Seek,
-        Type.SkipBack,
-        Type.SkipForward -> R.string.history_event_moved
-      },
-    )
+  val text = stringResource(event.type.textRes())
   // playing on after a call isn't an interruption, it's the end of one
   val source =
     if (event.source == Source.AudioFocus && event.type == Type.Play) null
@@ -391,24 +386,7 @@ private fun locationText(location: HistoryLocation): String {
 }
 
 @Composable
-private fun sourceLabel(source: Source): String? =
-  stringResource(
-    when (source) {
-      Source.App,
-      Source.Unknown,
-      Source.SleepTimer -> return null
-      Source.Widget -> R.string.history_source_widget
-      Source.Notification -> R.string.history_source_notification
-      Source.Headset -> R.string.history_source_headset
-      Source.Bluetooth -> R.string.history_source_bluetooth
-      Source.Car -> R.string.history_source_car
-      Source.Watch -> R.string.history_source_watch
-      Source.OtherApp -> R.string.history_source_other_app
-      Source.AudioFocus -> R.string.history_source_audio_focus
-      Source.Unplugged -> R.string.history_source_unplugged
-      Source.OtherDevice -> R.string.history_source_other_device
-    },
-  )
+private fun sourceLabel(source: Source): String? = source.labelRes()?.let { stringResource(it) }
 
 @DrawableRes
 private fun Type.icon(): Int =

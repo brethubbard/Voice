@@ -7,6 +7,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import voice.core.data.Bookmark
 import voice.core.data.Chapter
+import voice.core.history.BookIndex
 import voice.core.ui.formatTime
 
 class BookmarkListItemsTest {

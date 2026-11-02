@@ -9,17 +9,18 @@ import voice.core.data.Bookmark
 import voice.core.data.ChapterId
 import voice.core.data.ListeningEvent.Source
 import voice.core.data.ListeningEvent.Type
+import voice.core.history.DayLabel
+import voice.core.history.HistoryDay
+import voice.core.history.HistoryEvent
+import voice.core.history.HistoryInterruption
+import voice.core.history.HistoryLocation
+import voice.core.history.HistoryPlace
+import voice.core.history.HistorySession
+import voice.core.history.HistorySkips
+import voice.core.history.HistorySpot
+import voice.core.history.HistoryViewState
 import voice.core.kioskmode.KioskModeDemoData
 import voice.core.ui.BookBarPin
-import voice.features.bookmark.history.HistoryDay
-import voice.features.bookmark.history.HistoryEvent
-import voice.features.bookmark.history.HistoryInterruption
-import voice.features.bookmark.history.HistoryLocation
-import voice.features.bookmark.history.HistoryPlace
-import voice.features.bookmark.history.HistorySession
-import voice.features.bookmark.history.HistorySkips
-import voice.features.bookmark.history.HistorySpot
-import voice.features.bookmark.history.HistoryViewState
 
 private val demoBook = KioskModeDemoData.echoesOfTomorrow
 private val demoChapter = ChapterId("echoes_of_tomorrow")

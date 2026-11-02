@@ -2,6 +2,7 @@ package voice.features.bookmark
 
 import androidx.compose.runtime.Immutable
 import voice.core.data.Bookmark
+import voice.core.history.DayLabel
 import voice.core.ui.BookBarPin
 
 @Immutable

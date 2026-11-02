@@ -1,4 +1,4 @@
-package voice.features.bookmark
+package voice.core.history
 
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -9,7 +9,7 @@ import kotlin.time.Instant
 import kotlin.time.toJavaInstant
 
 /** When something happened, in the words people use: "Just now", "Last night", "Thu", "28 Sep". */
-internal sealed interface DayLabel {
+sealed interface DayLabel {
   data object JustNow : DayLabel
 
   data class Today(val time: LocalTime) : DayLabel
@@ -37,7 +37,7 @@ private val nightEnd = LocalTime.of(5, 0)
 private val eveningStart = LocalTime.of(18, 0)
 private val afternoonStart = LocalTime.of(12, 0)
 
-internal fun savedAtLabel(
+fun savedAtLabel(
   at: Instant,
   now: Instant,
   zone: ZoneId,
@@ -53,7 +53,7 @@ internal fun savedAtLabel(
   return dayLabel(dateTime.toLocalDate(), today)
 }
 
-internal fun sessionLabel(
+fun sessionLabel(
   at: Instant,
   now: Instant,
   zone: ZoneId,

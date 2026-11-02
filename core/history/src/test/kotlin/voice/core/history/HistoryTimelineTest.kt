@@ -1,4 +1,4 @@
-package voice.features.bookmark.history
+package voice.core.history
 
 import java.time.LocalTime
 import kotlin.test.Test
@@ -11,15 +11,6 @@ import voice.core.data.Book
 import voice.core.data.ListeningEvent
 import voice.core.data.ListeningEvent.Source
 import voice.core.data.ListeningEvent.Type
-import voice.features.bookmark.BookIndex
-import voice.features.bookmark.DayLabel
-import voice.features.bookmark.chapterTime
-import voice.features.bookmark.testBook
-import voice.features.bookmark.testChapter
-import voice.features.bookmark.testEvent
-import voice.features.bookmark.testZone
-import voice.features.bookmark.today
-import voice.features.bookmark.yesterday
 
 class HistoryTimelineTest {
 
