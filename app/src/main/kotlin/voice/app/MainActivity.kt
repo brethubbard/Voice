@@ -84,6 +84,7 @@ class MainActivity : AppCompatActivity() {
   @Inject private lateinit var coverSeedColors: CoverSeedColors
 
   private val splashScreenHolds = SplashScreenHolds()
+  private val playUpdatePrompt = PlayUpdatePrompt(this)
   private var contentComposed = false
 
   @OptIn(ExperimentalSharedTransitionApi::class)

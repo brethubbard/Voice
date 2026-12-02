@@ -211,6 +211,7 @@ dependencies {
   implementation(projects.features.audiobookshelf)
 
   implementation(libs.appCompat)
+  implementation(libs.play.appUpdate)
   implementation(libs.lifecycle.compose)
   implementation(libs.datastore)
 
