@@ -144,3 +144,7 @@ include(":features:audiobookshelf")
 include(":core:foldersync")
 
 include(":core:datastore")
+
+include(":features:car")
+
+include(":core:history")

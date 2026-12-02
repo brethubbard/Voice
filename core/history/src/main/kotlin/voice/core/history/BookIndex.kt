@@ -1,4 +1,4 @@
-package voice.features.bookmark
+package voice.core.history
 
 import voice.core.data.Book
 import voice.core.data.ChapterId
@@ -11,7 +11,7 @@ import voice.core.ui.formatTime
  * Chapters here are the book's chapter marks, numbered across all files, the same way the player
  * counts them.
  */
-internal data class BookLocation(
+data class BookLocation(
   val chapterNumber: Int,
   val chapterName: String?,
   val timeInChapter: Long,
@@ -31,7 +31,7 @@ internal data class BookLocation(
     get() = if (bookDuration > 0) (bookPosition.toFloat() / bookDuration).coerceIn(0F, 1F) else 0F
 }
 
-internal class BookIndex(private val book: Book) {
+class BookIndex(private val book: Book) {
 
   private val chapterIndices =
     book.chapters.withIndex().associate { (index, chapter) -> chapter.id to index }

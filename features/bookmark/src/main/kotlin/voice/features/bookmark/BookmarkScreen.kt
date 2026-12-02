@@ -63,6 +63,8 @@ import dev.zacsweers.metro.Provides
 import java.text.NumberFormat
 import voice.core.common.rootGraphAs
 import voice.core.data.BookId
+import voice.core.history.HistoryViewState
+import voice.core.history.historyViewState
 import voice.core.strings.R
 import voice.core.ui.AuroraBackground
 import voice.core.ui.CenteredContent
@@ -72,7 +74,6 @@ import voice.core.ui.bookText
 import voice.core.ui.rememberAnimationClock
 import voice.features.bookmark.history.HistoryList
 import voice.features.bookmark.history.HistoryViewModel
-import voice.features.bookmark.history.HistoryViewState
 import voice.navigation.Destination
 import voice.navigation.NavEntryProvider
 

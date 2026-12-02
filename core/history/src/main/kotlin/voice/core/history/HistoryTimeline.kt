@@ -1,4 +1,4 @@
-package voice.features.bookmark.history
+package voice.core.history
 
 import java.time.ZoneId
 import kotlin.time.Duration
@@ -12,8 +12,6 @@ import voice.core.data.ListeningEvent.Source
 import voice.core.data.ListeningEvent.Type
 import voice.core.data.at
 import voice.core.data.isUndoableJump
-import voice.features.bookmark.BookIndex
-import voice.features.bookmark.sessionLabel
 
 /** Shorter interruptions, like navigation prompts, would crowd a drive. */
 private val MIN_INTERRUPTION = 1.minutes
@@ -26,7 +24,7 @@ private val SKIP_RUN = 1.minutes
 
 private const val SLOWEST_SPEED = 0.5
 
-internal fun historyViewState(
+fun historyViewState(
   events: List<ListeningEvent>,
   index: BookIndex,
   now: Instant,

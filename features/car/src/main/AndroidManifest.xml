@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
+
+  <uses-permission android:name="androidx.car.app.MEDIA_TEMPLATES" />
+
+  <application>
+
+    <meta-data
+      android:name="androidx.car.app.minCarApiLevel"
+      android:value="8" />
+
+    <meta-data
+      android:name="androidx.car.app.TintableAttributionIcon"
+      android:resource="@drawable/ic_car_attribution" />
+
+    <service
+      android:name="voice.features.car.VoiceCarAppService"
+      android:exported="true"
+      tools:ignore="ExportedService">
+      <intent-filter>
+        <action android:name="androidx.car.app.CarAppService" />
+        <action android:name="androidx.car.app.media.action.SHOW_MEDIA_PLAYBACK" />
+        <category android:name="androidx.car.app.category.MEDIA" />
+      </intent-filter>
+    </service>
+
+  </application>
+
+</manifest>

@@ -8,6 +8,7 @@ coroutines = "1.11.0"
 room = "2.8.5"
 kotlin = "2.5.0"
 media3 = "1.10.1"
+car-app = "1.8.0-rc01"
 glance = "1.2.0"
 jvm-bytecode = "17"
 jvm-toolchain = "25"
@@ -76,6 +77,10 @@ profileInstaller = "androidx.profileinstaller:profileinstaller:1.4.1"
 uiautomator = "androidx.test.uiautomator:uiautomator:2.4.1"
 androidX-test-core = "androidx.test:core-ktx:1.7.0"
 
+androidxMedia = "androidx.media:media:1.7.1"
+car-app = { module = "androidx.car.app:app", version.ref = "car-app" }
+car-app-testing = { module = "androidx.car.app:app-testing", version.ref = "car-app" }
+car-app-projected = { module = "androidx.car.app:app-projected", version.ref = "car-app" }
 media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
 media3-session = { module = "androidx.media3:media3-session", version.ref = "media3" }
 media3-datasource-okhttp = { module = "androidx.media3:media3-datasource-okhttp", version.ref = "media3" }

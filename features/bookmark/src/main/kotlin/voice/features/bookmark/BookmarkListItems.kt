@@ -3,6 +3,9 @@ package voice.features.bookmark
 import java.time.ZoneId
 import kotlin.time.Instant
 import voice.core.data.Bookmark
+import voice.core.history.BookIndex
+import voice.core.history.BookLocation
+import voice.core.history.savedAtLabel
 import voice.core.ui.BookBarPin
 import voice.core.ui.formatTime
 
