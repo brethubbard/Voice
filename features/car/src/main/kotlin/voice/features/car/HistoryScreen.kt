@@ -9,6 +9,9 @@ import androidx.car.app.model.Row
 import androidx.car.app.model.RowSection
 import androidx.car.app.model.SectionedItemTemplate
 import androidx.car.app.model.Template
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import voice.core.history.HistoryViewState
 
 internal class HistoryScreen(
@@ -23,10 +26,12 @@ internal class HistoryScreen(
   // going somewhere leaves the screen, so a second tap must not leave the screen below it too
   private var leaving = false
 
+  // loaded once, as every new template of the list starts again at the top
   init {
-    collectWhileStarted(content.history()) {
-      history = it
+    lifecycleScope.launch {
+      history = content.history().first()
       loaded = true
+      invalidate()
     }
   }
 
