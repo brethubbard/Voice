@@ -1,0 +1,58 @@
+// Maven Central rate limits the shared IPs of GitHub's runners, so CI takes what it can from Google's
+// mirror of it. Based on the Apache-2.0 script of
+// https://github.com/saymyframe/smf_flutter_cli/blob/main/.github/gradle/maven_central_mirror.gradle,
+// explained in https://dev.to/ybeshkarov/maven-central-403-or-429-in-github-actions-a-gradle-fix-3ebb
+
+def central = ~/^https:\/\/(repo\.maven\.apache\.org|repo1\.maven\.org)\/maven2\/?/
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def behindMirror = 'mavenCentralBehindMirror'
+
+// the mirror is about a day behind, so Maven Central stays as the last repository for what's newer
+def addBehindMirror = { RepositoryHandler repositories ->
+  repositories.maven { repository ->
+    name = behindMirror
+    url = 'https://repo.maven.apache.org/maven2/'
+    repository.allowInsecureContinueWhenDisabled.set(true)
+  }
+}
+
+// Voice declares the repositories of its projects in the settings, and isolated projects don't allow
+// changing them through allprojects.
+def toMirror = { RepositoryHandler repositories ->
+  def keepsBehindMirrorLast = false
+  // all, as configureEach may not add or move repositories
+  repositories.all { repository ->
+    if (repository.name == behindMirror) {
+      return
+    }
+    if (repository instanceof MavenArtifactRepository) {
+      def url = repository.url.toString()
+      if (url =~ central) {
+        repository.url = url.replaceFirst(central, mirror)
+        if (!keepsBehindMirrorLast) {
+          keepsBehindMirrorLast = true
+          addBehindMirror(repositories)
+          return
+        }
+      }
+    }
+    def last = repositories.findByName(behindMirror)
+    if (keepsBehindMirrorLast && !repositories.last().is(last)) {
+      repositories.remove(last)
+      repositories.add(last)
+    }
+  }
+}
+
+beforeSettings { settings ->
+  // The plugin portal redirects what it doesn't host to Maven Central, so the mirror and Google's
+  // repository come before it. A build without plugin repositories only gets the portal while the
+  // list is empty, and resolves the plugins of its settings before settingsEvaluated.
+  settings.pluginManagement.repositories.maven { url = mirror }
+  settings.pluginManagement.repositories.google()
+  settings.pluginManagement.repositories.gradlePluginPortal()
+  toMirror(settings.buildscript.repositories)
+  toMirror(settings.pluginManagement.repositories)
+  toMirror(settings.dependencyResolutionManagement.repositories)
+}
+

@@ -26,6 +26,12 @@ jobs:
 
       - uses: ./.github/actions/build_setup
 
+      - name: Download from the Maven Central mirror
+        run: |
+          init_dir="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+          mkdir -p "$init_dir"
+          cp .github/maven-central-mirror.init.gradle "$init_dir/"
+
       - name: Set up signing and Play access
         env:
           VOCIS_SIGNING_KEYSTORE: ${{ secrets.VOCIS_SIGNING_KEYSTORE }}
