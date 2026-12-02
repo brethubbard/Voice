@@ -1,0 +1,51 @@
+name: Vocis to internal testing
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: vocis-internal
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    if: github.repository == 'brethubbard/Voice'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - uses: ./.github/actions/build_setup
+
+      - name: Set up signing and Play access
+        env:
+          VOCIS_SIGNING_KEYSTORE: ${{ secrets.VOCIS_SIGNING_KEYSTORE }}
+          VOCIS_SIGNING_PROPERTIES: ${{ secrets.VOCIS_SIGNING_PROPERTIES }}
+          VOCIS_PLAY_SERVICE_ACCOUNT: ${{ secrets.VOCIS_PLAY_SERVICE_ACCOUNT }}
+        run: |
+          mkdir -p signing
+          echo "$VOCIS_SIGNING_KEYSTORE" | base64 --decode > signing/signing.keystore
+          echo "$VOCIS_SIGNING_PROPERTIES" | base64 --decode > signing/signing.properties
+          echo "$VOCIS_PLAY_SERVICE_ACCOUNT" | base64 --decode > app/play_service_account.json
+
+      # bundles uploaded by hand already took version codes 1 to 3
+      - name: Build
+        run: |
+          version_code=$((GITHUB_RUN_NUMBER + 10))
+          ./gradlew :app:bundleFossRelease \
+            -Pvoice.versionCode="$version_code" \
+            -Pvoice.versionName="0.$version_code-${GITHUB_SHA::7}"
+
+      - name: Upload
+        env:
+          PLAY_PACKAGE: pro.bitwhittler.audiobooks
+        run: node scripts/play.ts upload-internal app/build/outputs/bundle/fossRelease/app-foss-release.aab
