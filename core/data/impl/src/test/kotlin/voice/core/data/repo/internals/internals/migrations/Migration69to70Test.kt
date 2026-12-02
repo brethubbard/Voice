@@ -59,4 +59,39 @@ class Migration69to70Test {
         },
     )
   }
+
+  @Test
+  fun `the schema 69 that Vocis shipped without noEmbeddedCover migrates too`() {
+    val dbName = "vocisDb"
+    helper.createDatabase(dbName, 69).use { db ->
+      db.execSQL("ALTER TABLE content2 DROP COLUMN noEmbeddedCover")
+      db.insert(
+        "content2",
+        SQLiteDatabase.CONFLICT_FAIL,
+        ContentValues().apply {
+          put("id", "dune")
+          put("playbackSpeed", 1F)
+          put("skipSilence", 0)
+          put("isActive", 1)
+          put("lastPlayedAt", "1970-01-01T00:00:00Z")
+          put("name", "Dune")
+          put("addedAt", "1970-01-01T00:00:00Z")
+          put("chapters", "[\"file://dune.mp3\"]")
+          put("currentChapter", "file://dune.mp3")
+          put("positionInChapter", 0L)
+          put("gain", 0F)
+        },
+      )
+    }
+
+    val migrated = helper.runMigrationsAndValidate(dbName, 70, true, *allMigrations())
+
+    assertEquals(
+      expected = listOf(listOf("dune", "Dune", "0")),
+      actual =
+        migrated.query("SELECT * FROM content2").mapRows {
+          listOf(getString("id"), getString("name"), getString("noEmbeddedCover"))
+        },
+    )
+  }
 }
