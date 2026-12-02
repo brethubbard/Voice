@@ -6,7 +6,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.time.LocalTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
 import org.junit.runner.RunWith
@@ -71,15 +70,32 @@ class CarHistoryRowsTest {
   }
 
   @Test
-  fun `skips and interruptions have nowhere to go back to`() {
-    val rows =
-      rows(
-        HistorySkips(1L, at, true, count = 2, back = true),
-        HistoryInterruption(2L, at, true, duration = 5.minutes),
+  fun `skips and interruptions are left out, and so is a day with only those`() {
+    val event = HistoryEvent(3L, at, false, Type.Play, Source.Car, place("a", 0L, 1, "0:00"))
+    val state =
+      HistoryViewState(
+        listOf(
+          HistoryDay(
+            DayLabel.ThisMorning,
+            listOf(
+              HistorySession(
+                listOf(
+                  HistorySkips(1L, at, true, count = 2, back = true),
+                  event,
+                  HistoryInterruption(2L, at, true, duration = 5.minutes),
+                ),
+              ),
+            ),
+          ),
+          HistoryDay(
+            DayLabel.Yesterday,
+            listOf(HistorySession(listOf(HistorySkips(4L, at, true, count = 1, back = false)))),
+          ),
+        ),
       )
 
-    assertNull(rows[0].spot)
-    assertNull(rows[1].spot)
-    assertNull(rows[0].text)
+    val section = carHistorySections(context, state).single()
+
+    assertEquals(listOf(event.place.spot), section.rows.map { it.spot })
   }
 }

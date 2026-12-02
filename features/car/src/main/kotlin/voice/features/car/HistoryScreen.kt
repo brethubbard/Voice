@@ -64,14 +64,13 @@ internal class HistoryScreen(
   }
 
   private fun row(row: CarHistoryRow): Row {
-    val builder = Row.Builder().setTitle(row.title)
-    row.text?.let(builder::addText)
-    val spot = row.spot ?: return builder.build()
-    return builder
+    return Row.Builder()
+      .setTitle(row.title)
+      .addText(row.text)
       .setOnClickListener {
         if (!leaving) {
           leaving = true
-          playback.goTo(spot)
+          playback.goTo(row.spot)
           carContext.getCarService(ScreenManager::class.java).pop()
         }
       }

@@ -2,17 +2,13 @@ package voice.features.car
 
 import android.content.Context
 import android.text.format.DateFormat
-import android.text.format.DateUtils
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import voice.core.data.ListeningEvent
 import voice.core.history.DayLabel
 import voice.core.history.HistoryEvent
-import voice.core.history.HistoryInterruption
 import voice.core.history.HistoryLocation
-import voice.core.history.HistoryRow
-import voice.core.history.HistorySkips
 import voice.core.history.HistorySpot
 import voice.core.history.HistoryViewState
 import voice.core.history.labelRes
@@ -24,58 +20,40 @@ internal data class CarHistorySection(
   val rows: List<CarHistoryRow>,
 )
 
-/** A row without a [spot] only tells what happened, as there is nowhere to go back to. */
 internal data class CarHistoryRow(
   val title: String,
-  val text: String?,
-  val spot: HistorySpot?,
+  val text: String,
+  val spot: HistorySpot,
 )
 
 internal fun carHistorySections(
   context: Context,
   state: HistoryViewState,
 ): List<CarHistorySection> {
-  return state.days.map { day ->
+  // rows that can't be tapped only use up the little scrolling the car allows while driving
+  return state.days.mapNotNull { day ->
+    val rows = day.sessions.flatMap { it.rows }.filterIsInstance<HistoryEvent>()
+    if (rows.isEmpty()) return@mapNotNull null
     CarHistorySection(
       title = dayText(context, day.label),
-      rows = day.sessions.flatMap { it.rows }.map { row -> carHistoryRow(context, row) },
+      rows = rows.map { event -> carHistoryRow(context, event) },
     )
   }
 }
 
 private fun carHistoryRow(
   context: Context,
-  row: HistoryRow,
+  event: HistoryEvent,
 ): CarHistoryRow {
-  val time = timeText(context, row.at)
-  val (what, text, spot) =
-    when (row) {
-      is HistoryEvent -> Triple(eventText(context, row), placesText(context, row), row.place.spot)
-      is HistorySkips ->
-        Triple(
-          context.resources.getQuantityString(
-            if (row.back) StringsR.plurals.history_event_rewound
-            else StringsR.plurals.history_event_skipped_ahead,
-            row.count,
-            row.count,
-          ),
-          null,
-          null,
-        )
-      is HistoryInterruption ->
-        Triple(
-          context.getString(
-            StringsR.string.history_event_interrupted,
-            DateUtils.formatElapsedTime(row.duration.inWholeSeconds),
-          ),
-          null,
-          null,
-        )
-    }
   return CarHistoryRow(
-    title = context.getString(R.string.car_history_row, time, what),
-    text = text,
-    spot = spot,
+    title =
+      context.getString(
+        R.string.car_history_row,
+        timeText(context, event.at),
+        eventText(context, event),
+      ),
+    text = placesText(context, event),
+    spot = event.place.spot,
   )
 }
 
