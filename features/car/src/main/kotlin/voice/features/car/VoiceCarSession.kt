@@ -39,6 +39,9 @@ internal class VoiceCarSession : Session() {
       carContext
         .getCarService(MediaPlaybackManager::class.java)
         .registerMediaPlaybackToken(MediaSessionCompat.Token.fromToken(token))
+      // the host connects through the platform token, so LibrarySessionCallback never prepares for
+      // it
+      carGraph.playerController.prepare()
       tokenRegistered.value = true
     }
   }

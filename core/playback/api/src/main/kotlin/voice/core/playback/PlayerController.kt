@@ -29,6 +29,8 @@ interface PlayerController {
     source: ListeningEvent.Source = ListeningEvent.Source.App,
   )
 
+  fun prepare()
+
   fun pause()
 
   fun skipSilence(skip: Boolean)

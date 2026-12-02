@@ -123,6 +123,8 @@ class PlayerControllerImpl(
     }
   }
 
+  override fun prepare() = executeAfterPrepare {}
+
   override fun pause() {
     scope.launch {
       awaitConnect()?.pause()
