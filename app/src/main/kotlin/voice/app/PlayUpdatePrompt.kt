@@ -15,7 +15,7 @@ import voice.core.logging.api.Logger
 internal class PlayUpdatePrompt(private val activity: ComponentActivity) :
   DefaultLifecycleObserver {
 
-  private val manager = AppUpdateManagerFactory.create(activity)
+  private val manager by lazy { AppUpdateManagerFactory.create(activity) }
   private val launcher =
     activity.registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {}
   private var asked = false
