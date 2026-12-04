@@ -22,8 +22,17 @@ internal class VoiceCarSession : Session() {
     // again on every start, as the system can kill the service, and its new session has a new token
     lifecycle.addObserver(
       object : DefaultLifecycleObserver {
+        override fun onCreate(owner: LifecycleOwner) {
+          Logger.d("Car session created")
+        }
+
         override fun onStart(owner: LifecycleOwner) {
+          Logger.d("Car session started")
           registerToken()
+        }
+
+        override fun onStop(owner: LifecycleOwner) {
+          Logger.d("Car session stopped")
         }
       },
     )
@@ -42,11 +51,13 @@ internal class VoiceCarSession : Session() {
       // the host connects through the platform token, so LibrarySessionCallback never prepares for
       // it
       carGraph.playerController.prepare()
+      Logger.d("Registered the media session token for the car")
       tokenRegistered.value = true
     }
   }
 
   override fun onCreateScreen(intent: Intent): Screen {
+    Logger.d("Car screen created for action ${intent.action}")
     val library =
       LibraryScreen(
         carContext = carContext,

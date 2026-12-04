@@ -83,6 +83,8 @@ include(":core:logging:crashlytics")
 
 include(":core:logging:debug")
 
+include(":core:logging:file")
+
 include(":core:playback:api")
 
 include(":core:playback:impl")

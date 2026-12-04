@@ -238,6 +238,7 @@ dependencies {
   add("fossImplementation", projects.core.analytics.noop)
 
   debugImplementation(projects.core.logging.debug)
+  add("fossImplementation", projects.core.logging.file)
 
   implementation(libs.media3.exoplayer)
   implementation(libs.media3.session)
